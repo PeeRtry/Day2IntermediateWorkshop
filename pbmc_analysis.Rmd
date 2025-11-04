@@ -1,0 +1,53 @@
+---
+title: "Pipeline"
+author: "Poise"
+date: "`r Sys.Date()`"
+output: 
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 3
+    code_folding: "show"
+    embed_resources: true
+editor_options: 
+  chunk_output_type: console
+---
+
+# Intro
+
+PBMC sequencing from humans
+3k cells from one human
+
+aims: identify the different cell types in the PBMCs
+
+```{r setup}
+#1 include: false
+knitr::opts_chunk$set(echo = TRUE)
+library(knitr)
+
+```
+
+
+```{r}
+library(tidyverse)
+library(Seurat)
+```
+
+# Data import and cleaning
+
+```{r}
+pbmc.data <- Read10X("pbmc3k_filtered_gene_bc_matrices/filtered_gene_bc_matrices/hg19/")
+pbmc <- CreateSeuratObject(counts = pbmc.data, project = "pbmc3k", min.cells = 3, min.features = 200)
+pbmc
+```
+
+```{r}
+pbmc[["percent.mt"]] <- PercentageFeatureSet(pbmc, pattern = "^MT-")
+```
+
+```{r}
+# Visualize QC metrics as a violin plot
+VlnPlot(pbmc, features = c("nFeature_RNA", "nCount_RNA", "percent.mt"), ncol = 3)
+```
+
+# end
