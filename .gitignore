@@ -1,0 +1,16 @@
+# R project/user files and folders
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+renv/
+# Data & heavy outputs
+/data/
+/outputs/
+/r_objects/
+# Common non-script files
+*.pdf
+*.docx
+*.png
+*.jpeg
+*.html
